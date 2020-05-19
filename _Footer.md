@@ -1,0 +1,1 @@
+> 2020 - JaCa-Android is a project developed by the Pervasive Lab team, a research lab of the _Computer Science and Engineering Department_ (DISI) of the _Alma Mater Studiorum - University of Bologna_ in Italy.
