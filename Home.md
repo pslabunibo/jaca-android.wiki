@@ -8,9 +8,9 @@ After having included the JaCa-Android library into your project (see [README.md
 
 > NOTE: In the following description we assume you have already created a standard android project with an application module called `app`
 
-1. Add a res folder called `resources` (ensure that such folder is created at the same level of the standard android `res` folder. Create into this folder a sub folder with the same name you want to give to your MAS (we assume `helloworld`). This folder will be the parent of your MAS configuration (`*.mas2j`) and agents' code (`*.asl`)
+* Add a res folder called `resources` (ensure that such folder is created at the same level of the standard android `res` folder. Create into this folder a sub folder with the same name you want to give to your MAS (we assume `helloworld`). This folder will be the parent of your MAS configuration (`*.mas2j`) and agents' code (`*.asl`)
 
-1. Create into the folder the MAS2J, e.g. as follows (into `resources/helloworld/project.mas2j`)
+* Create into the folder the MAS2J, e.g. as follows (into `resources/helloworld/project.mas2j`)
 
 ```
 MAS helloworld{
@@ -24,7 +24,9 @@ MAS helloworld{
     aslSourcePath: "helloworld";
 }
 ``` 
-Note that
+Note that the MAS name must be the same of the created folder within the `resources` one - `helloworld` in this case. Moreover the path must be specified for `aslSourcePath` is the path within the MAS dedicated folder where agents' code will be found - in this case `resources/helloworld/agents/`
+
+* Add the agent (or agents) code (e.g., for the specified `mainAgent` agent into `resources/helloworld/agents/mainAgent.asl`)
 
 
 
