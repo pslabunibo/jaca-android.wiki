@@ -8,6 +8,25 @@ After having included the JaCa-Android library into your project (see [README.md
 
 > NOTE: In the following description we assume you have already created a standard android project with an application module called `app`
 
-1. Add a 
+1. Add a res folder called `resources` (ensure that such folder is created at the same level of the standard android `res` folder. Create into this folder a sub folder with the same name you want to give to your MAS (we assume `helloworld`). This folder will be the parent of your MAS configuration (`*.mas2j`) and agents' code (`*.asl`)
+
+1. Create into the folder the MAS2J, e.g. as follows (into `resources/helloworld/project.mas2j`)
+
+```
+MAS helloworld{
+  infrastructure: Centralised
+  
+  environment: jaca.CartagoEnvironment("infrastructure")
+
+  agents:
+    main mainAgent agentArchClass jaca.CAgentArch;
+
+    aslSourcePath: "helloworld";
+}
+``` 
+Note that
+
+
+
 
 
