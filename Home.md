@@ -128,4 +128,4 @@ Note you must also declare once the `JaCaBaseActivity` to be recognised by Andro
 
 ### [5] Run the App
 
-That's all, you can build and run the App using the emulator or a physical device. You can find this example into the `JaCa-Android-HelloExample` folder of this repository.
+That's all, you can build and run the App using the emulator or a physical device. You can find this example into the [JaCa-Android-HelloExample](https://github.com/pslabunibo/jaca-android/tree/master/JaCa-Android-HelloExample) folder of this repository.
