@@ -42,4 +42,34 @@ Add the agent (or agents) code (e.g., for the specified `mainAgent` agent into `
 
 ### [3] UI ARTIFACTS' CODE
 
+Android activities can be managed as artifacts. In particular, the previous agent creates the `MainUI` artifact into the android app default package (its code in the `MainUI.java` file)
 
+``` 
+package it.unibo.pslab.jaca_android.helloexample;
+
+import cartago.INTERNAL_OPERATION;
+import it.unibo.pslab.jaca_android.core.ActivityArtifact;
+import it.unibo.pslab.jaca_android.core.JaCaBaseActivity;
+import android.widget.TextView;
+
+public class MainUI extends ActivityArtifact {
+    public static class MainActivity extends JaCaBaseActivity {}
+
+    public void init() {
+        super.init(MainActivity.class, R.layout.activity_main, true);
+    }
+
+    @INTERNAL_OPERATION
+    protected void setup() {
+        initUI();
+    }
+
+    private void initUI(){
+        execute(() -> {
+            TextView label = (TextView) findUIElement(R.id.textview);
+            label.setText("Hello, JaCa-Android!");
+        });
+    }
+}
+
+``` 
