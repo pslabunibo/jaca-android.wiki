@@ -4,6 +4,10 @@ In the simplest case, a mobile app in JaCa-Android is programmed as a single sta
 
 ## Hello World - The How/To guide
 
+After having included the JaCa-Android library into your project (see [README.md](https://github.com/pslabunibo/jaca-android/blob/master/README.md)), consider following steps in order to use JaCa-Android.
 
+> NOTE: In the following description we assume you have already created a standard android project with an application module called `app`
+
+1. Add a 
 
 
