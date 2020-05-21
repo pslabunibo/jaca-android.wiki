@@ -53,12 +53,23 @@ import it.unibo.pslab.jaca_android.core.JaCaBaseActivity;
 import android.widget.TextView;
 
 public class MainUI extends ActivityArtifact {
+    
+    /* 
+     * You must include a static reference to an Android activity extending JaCaBaseActivity class
+     * in each Activity Artifact (declare also this activity into the android manifest)
+     */
     public static class MainActivity extends JaCaBaseActivity {}
 
+    /*
+     * Inits the artifact, with the reference to the static activty and the reference to the layout file
+     */
     public void init() {
         super.init(MainActivity.class, R.layout.activity_main, true);
     }
 
+    /*
+     * Allows for all operations generally added to the onCreate() callback of an activity AFTER the UI inflating
+     */
     @INTERNAL_OPERATION
     protected void setup() {
         initUI();
@@ -71,5 +82,5 @@ public class MainUI extends ActivityArtifact {
         });
     }
 }
-
 ``` 
+In above example, note (1) the decalration of the static instance of the related activity, (2) the usage of method `init()` and `setup()`, (3) the usage of the method `execute()` allowing to demand a portion of code to the main thread (e.g. to update the UI).
