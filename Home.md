@@ -21,14 +21,20 @@ MAS helloworld{
   agents:
     main mainAgent agentArchClass jaca.CAgentArch;
 
-    aslSourcePath: "helloworld";
+    aslSourcePath: "helloworld/agents";
 }
 ``` 
 Note that the MAS name must be the same of the created folder within the `resources` one - `helloworld` in this case. Moreover the path must be specified for `aslSourcePath` is the path within the MAS dedicated folder where agents' code will be found - in this case `resources/helloworld/agents/`
 
 * Add the agent (or agents) code (e.g., for the specified `mainAgent` agent into `resources/helloworld/agents/mainAgent.asl`)
+``` 
+!init.
 
++!init
+  <-  makeArtifact("mainUI", "it.unibo.pslab.jaca_android.helloexample.MainUI",[],MainUI);
+      focus(MainUI).
 
-
-
++ui_ready [artifact_name(Id,MainUI)]
+  <- println("MainUI ready.").
+``` 
 
