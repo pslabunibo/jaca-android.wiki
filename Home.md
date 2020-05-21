@@ -83,4 +83,45 @@ public class MainUI extends ActivityArtifact {
     }
 }
 ``` 
-In above example, note (1) the decalration of the static instance of the related activity, (2) the usage of method `init()` and `setup()`, (3) the usage of the method `execute()` allowing to demand a portion of code to the main thread (e.g. to update the UI).
+In above example, note (1) the decalration of the static instance of the related activity, (2) the usage of method `init()` and `setup()`, (3) the usage of the method `execute()` allowing to demand a portion of code to the main thread (e.g. to update the UI). Note also that Android layouts can be defined like in standard Android app, using XML res files accessed programmatically through the `R` instance.
+
+### [4] The App Manifest
+
+Add to the manifest the meta-data related to the MAS.
+
+```
+<meta-data
+  android:name="mas2j"
+  android:value="/helloworld/project.mas2j" />
+```
+
+Declare the Main Activiy and the MAS Service. This is a standard setup for all JaCa-Android project.
+
+```
+<service 
+  android:name="it.unibo.pslab.jaca_android.MasService" />
+
+<activity
+  android:name="it.unibo.pslab.jaca_android.LauncherActivity"
+  android:label="@string/app_name">
+  <intent-filter>
+    <action android:name="android.intent.action.MAIN" />
+    <category android:name="android.intent.category.LAUNCHER" />
+  </intent-filter>
+</activity>
+```
+_Notes about the lifecycle of a MAS in JaCa-Android_ The `LauncherActivity` activates the MAS Service which is responsible for MAS creation and running according to the MAS2J file. Then, such activity is automatically closed, assuming one agent will be responsible for the creation of an `ActivityArtifact` (the `MainUI` of the example).
+
+Finally, declare into the manifest all others Activity declared within all activity artifacts.
+
+```
+<activity
+  android:name="it.unibo.pslab.jaca_android.core.JaCaBaseActivity"
+  android:label="@string/app_name" />
+
+<activity
+  android:name=".MainUI$MainActivity"
+  android:label="@string/app_name" />
+```
+
+Note you must also declare once the `JaCaBaseActivity` to be recognised by Android O.S.
